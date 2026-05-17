@@ -1,0 +1,259 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fix per l'overflow orizzontale su mobile */
+html,
+body {
+  overflow-x: hidden;
+  position: relative;
+  width: 100%;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+    --font-playfair: "Playfair Display", serif;
+    --font-montserrat: "Montserrat", sans-serif;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.font-serif {
+  font-family: var(--font-playfair);
+}
+
+.font-sans {
+  font-family: var(--font-montserrat);
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+@keyframes paper-cut {
+  0% {
+    transform: translateY(0) rotate(0);
+    opacity: 1;
+  }
+  20% {
+    transform: translateY(-10%) rotate(-2deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-100%) rotate(-12deg);
+    opacity: 0;
+  }
+}
+
+.paper-cut-animation {
+  animation: paper-cut 1s ease-in-out forwards;
+}
+
+.neon-button {
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.5), 0 0 10px rgba(255, 255, 255, 0.3);
+  transition: box-shadow 1s ease-in-out;
+  position: relative;
+}
+
+.neon-button::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 0.5rem;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.5), 0 0 10px rgba(255, 255, 255, 0.3), 0 0 15px rgba(255, 255, 255, 0.2);
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.neon-button:hover::before {
+  opacity: 1;
+}
+
+@keyframes neon-pulse {
+  0% {
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.5), 0 0 10px rgba(255, 255, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.7), 0 0 20px rgba(255, 255, 255, 0.5), 0 0 30px rgba(255, 255, 255, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.5), 0 0 10px rgba(255, 255, 255, 0.3);
+  }
+}
+
+.neon-button {
+  animation: neon-pulse 3s infinite;
+}
+
+/* Versione migliorata dell'effetto neon per il CTA */
+.hero-cta.neon-button {
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.4), 0 0 8px rgba(138, 154, 91, 0.3);
+  transition: all 0.5s ease-in-out;
+}
+
+.hero-cta.neon-button:hover {
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.5), 0 0 12px rgba(138, 154, 91, 0.4);
+  transform: translateY(-2px);
+}
+
+.hero-cta.neon-button::before {
+  border-width: 2px;
+  border-color: rgba(138, 154, 91, 0.4);
+}
+
+@keyframes subtle-neon-pulse {
+  0% {
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.4), 0 0 8px rgba(138, 154, 91, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.5), 0 0 12px rgba(138, 154, 91, 0.5), 0 0 15px rgba(138, 154, 91, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.4), 0 0 8px rgba(138, 154, 91, 0.3);
+  }
+}
+
+.hero-cta.neon-button {
+  animation: subtle-neon-pulse 4s infinite;
+}
+
+.service-card {
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 0.5rem;
+  background: transparent;
+  border: 1px solid transparent;
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.service-card:hover::before {
+  border-color: rgba(138, 154, 91, 0.7);
+  box-shadow: 0 0 10px rgba(138, 154, 91, 0.7), 0 0 20px rgba(138, 154, 91, 0.4), 0 0 30px rgba(138, 154, 91, 0.2);
+  opacity: 1;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Aggiungo l'animazione di pulsazione neon verde per le service card */
+@keyframes service-neon-pulse {
+  0% {
+    box-shadow: 0 0 5px rgba(138, 154, 91, 0.3), 0 0 10px rgba(138, 154, 91, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 10px rgba(138, 154, 91, 0.7), 0 0 20px rgba(138, 154, 91, 0.5), 0 0 30px rgba(138, 154, 91, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 5px rgba(138, 154, 91, 0.3), 0 0 10px rgba(138, 154, 91, 0.2);
+  }
+}
+
+.service-card:hover {
+  animation: service-neon-pulse 2s infinite;
+  box-shadow: 0 0 10px rgba(138, 154, 91, 0.5), 0 0 20px rgba(138, 154, 91, 0.3);
+}
+
+/* Stili per il pulsante WhatsApp */
+.whatsapp-button {
+  transition: all 0.3s ease;
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.5), 0 0 10px rgba(255, 255, 255, 0.3);
+  animation: whatsapp-neon-pulse 3s infinite;
+}
+
+.whatsapp-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.7), 0 0 20px rgba(255, 255, 255, 0.5), 0 0 30px rgba(255, 255, 255, 0.3);
+}
+
+@keyframes whatsapp-neon-pulse {
+  0% {
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.5), 0 0 10px rgba(255, 255, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.7), 0 0 20px rgba(255, 255, 255, 0.5), 0 0 30px rgba(255, 255, 255, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.5), 0 0 10px rgba(255, 255, 255, 0.3);
+  }
+}
+
+/* Assicurati che il pulsante sia visibile anche su sfondo chiaro */
+@media (max-width: 768px) {
+  .whatsapp-button {
+    top: auto;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
